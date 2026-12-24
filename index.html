@@ -320,14 +320,14 @@ for(const x of ray.intersectObjects(S.children,true)){let o=x.object;while(o){if
 R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
 R.domElement.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<5){const i=pick(e);if(i&&i.t!==undefined)i.t=i.t?0:1;else if(i==='door')toggleDoor();else if(typeof i==='string'&&i[0]==='p')personClick(+i.slice(1));else if(typeof i==='string'){window.LWF=+i.slice(4);callLift(window.LWF)}else if(i>=0)select(i)}});
 R.domElement.addEventListener('dblclick',e=>{const i=pick(e);if(i!=='door'&&i>=0)goFloor(i)});
-const qs=document.getElementById('q');qs.value=MOB?'Low':'Medium';qs.onchange=()=>applyQ(qs.value);applyQ(qs.value);
+const qs=document.getElementById('q');qs.value='High';qs.style.display='none';qs.onchange=()=>applyQ(qs.value);applyQ(qs.value);
 addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
 let fr=0,ft=performance.now();
 let lt=performance.now();(function loop(){if(window.CCopen||!window.DSREADY){requestAnimationFrame(loop);return}requestAnimationFrame(loop);const nw=performance.now(),dt=Math.min(.05,(nw-lt)/1000);lt=nw;updLift(dt);updFollow(dt);tvTick(nw);window.peopleTick&&peopleTick(dt,nw);
 ex+=(exGoal-ex)*.07;floors.forEach((f,i)=>f.position.y=i*FH+i*ex*2.5);roof.position.y=11*FH+10*ex*2.5;
 leaves.forEach(l=>l[0].rotation.y+=((doorOpen?l[1]:0)-l[0].rotation.y)*.08);
 if(goal){C.position.lerp(goal.p,.06);OC.target.lerp(goal.t,.06);if(C.position.distanceTo(goal.p)<.05)goal=null}
-if(OC.enabled)OC.update();R.render(S,C);fr++;const n=performance.now();if(n-ft>1000){document.getElementById('fps').textContent=Math.round(fr*1000/(n-ft))+' FPS';fr=0;ft=n}})();
+if(OC.enabled)OC.update();{const v=window.DSX&&DSX.F&&DSX.F.m==='fp'?(C.aspect<1?82:70):45;if(C.fov!==v){C.fov=v;C.updateProjectionMatrix()}}R.render(S,C);fr++;const n=performance.now();if(n-ft>1000){document.getElementById('fps').textContent=Math.round(fr*1000/(n-ft))+' FPS';fr=0;ft=n}})();
 </script><script>
 window.CCat=()=>cur===1||(lift.fl===1&&lift.state==='open')||!!(window.DSX&&DSX.F.m==='fp'&&Math.abs(DSX.F.y-FH)<1.5);
 /*P4-BEGIN*/
@@ -945,7 +945,7 @@ function mark(){[...wrap.children].forEach(b=>b.classList.toggle('on',b.dataset.
 function envQ(n){PL[1].visible=n!=='Low'}
 let fr=0,t0=performance.now(),low=0;let manual=false;qsel.addEventListener('change',()=>{manual=true;low=0});
 function adapt(n){fr++;if(n-t0<3000)return;const fps=fr*1000/(n-t0);fr=0;t0=n;if(n<9000||document.hidden)return;
-if(!manual&&fps<22&&qsel.value!=='Low'){if(++low>=2){qsel.value=qsel.value==='High'?'Medium':'Low';qsel.onchange();low=0}}else low=0}
+}
 const _pt=window.peopleTick;window.peopleTick=(dt,n)=>{E.tick(dt);adapt(n);_pt&&_pt(dt,n)};
 const _pq=window.peopleQ;window.peopleQ=n=>{_pq&&_pq(n);envQ(n)};envQ(qsel.value);
 window.DSEnv={E,RL,MODES,PL,reg,ENV,poolM,sun,hemi:HEMI};
