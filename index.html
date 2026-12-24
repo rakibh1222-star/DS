@@ -943,9 +943,9 @@ Object.keys(MODES).forEach(k=>{const b=document.createElement('button');b.textCo
 function mark(){[...wrap.children].forEach(b=>b.classList.toggle('on',b.dataset.m===E.name))}mark();
 // quality: lights count + adaptive downgrade
 function envQ(n){PL[1].visible=n!=='Low'}
-let fr=0,t0=performance.now(),low=0;
+let fr=0,t0=performance.now(),low=0;let manual=false;qsel.addEventListener('change',()=>{manual=true;low=0});
 function adapt(n){fr++;if(n-t0<3000)return;const fps=fr*1000/(n-t0);fr=0;t0=n;if(n<9000||document.hidden)return;
-if(fps<22&&qsel.value!=='Low'){if(++low>=2){qsel.value=qsel.value==='High'?'Medium':'Low';qsel.onchange();low=0}}else low=0}
+if(!manual&&fps<22&&qsel.value!=='Low'){if(++low>=2){qsel.value=qsel.value==='High'?'Medium':'Low';qsel.onchange();low=0}}else low=0}
 const _pt=window.peopleTick;window.peopleTick=(dt,n)=>{E.tick(dt);adapt(n);_pt&&_pt(dt,n)};
 const _pq=window.peopleQ;window.peopleQ=n=>{_pq&&_pq(n);envQ(n)};envQ(qsel.value);
 window.DSEnv={E,RL,MODES,PL,reg,ENV,poolM,sun,hemi:HEMI};
@@ -2579,7 +2579,7 @@ document.querySelectorAll('#bar .dv').forEach((e,i)=>{if(i===0)e.style.display='
 (()=>{
 const std=(c,o={})=>M(c,o);
 const navy=std(0x14283f,{metalness:.55,roughness:.35}),cream=std(0xe9d3b0,{roughness:.75}),gold=std(0xd79a3c,{metalness:.85,roughness:.28}),coral=std(0xd9603b,{roughness:.55});
-floors.forEach(g=>g.children.filter(c=>c.isGroup&&!c.userData.door&&[0,PI,PI/2,-PI/2].includes(c.rotation.y)&&(Math.abs(c.position.x)>W/2-.5||Math.abs(c.position.z)>D/2-.5)).forEach(wg=>{
+floors.forEach(g=>g.children.filter(c=>c.isGroup&&!c.userData.door&&[0,PI,PI/2,-PI/2].includes(c.rotation.y)&&(Math.abs(Math.abs(c.position.x)-(W/2-.2))<.01||Math.abs(Math.abs(c.position.z)-(D/2-.2))<.01)).forEach(wg=>{
 wg.children.forEach(o=>{if(o.material===mAl&&!o.isInstancedMesh)o.material=navy;else if(o.material===mConc)o.material=cream});
 const L=Math.abs(wg.position.x)>W/2-.5?D:W;box(L,.09,.5,coral,0,3.66,.2,wg)}));
 roof.children.forEach(o=>{if(o.material===mConc)o.material=cream;else if(o.material===mDk)o.material=coral});
