@@ -318,7 +318,7 @@ if(window.DSPeople){const ps=ray.intersectObjects(DSPeople.PEOPLE,true).filter(x
 if(!blocked){let o=ps[0].object;while(o){if(o.userData.person!==undefined)return'p'+o.userData.person;o=o.parent}}}}
 for(const x of ray.intersectObjects(S.children,true)){let o=x.object;while(o){if(o.userData.dr)return o.userData.dr;if(o.userData.door)return'door';if(o.userData.call!==undefined)return'call'+o.userData.call;if(o.userData.i!==undefined)return o.userData.i;o=o.parent}}return -1}
 R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
-R.domElement.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<5){const i=pick(e);if(i&&i.t!==undefined)i.t=i.t?0:1;else if(i==='door')toggleDoor();else if(typeof i==='string'&&i[0]==='p')personClick(+i.slice(1));else if(typeof i==='string')callLift(+i.slice(4));else if(i>=0)select(i)}});
+R.domElement.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<5){const i=pick(e);if(i&&i.t!==undefined)i.t=i.t?0:1;else if(i==='door')toggleDoor();else if(typeof i==='string'&&i[0]==='p')personClick(+i.slice(1));else if(typeof i==='string'){window.LWF=+i.slice(4);callLift(window.LWF)}else if(i>=0)select(i)}});
 R.domElement.addEventListener('dblclick',e=>{const i=pick(e);if(i!=='door'&&i>=0)goFloor(i)});
 const qs=document.getElementById('q');qs.value=MOB?'Low':'Medium';qs.onchange=()=>applyQ(qs.value);applyQ(qs.value);
 addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
@@ -3488,7 +3488,9 @@ if(P&&P.near&&!engaged)L.q=L.fl===P.f?[]:[P.f];
 engaged=hold;
 if(P&&P.near&&L.fl===P.f&&(L.state==='closed'||L.state==='closing'))callLift(P.f);
 let h=document.getElementById('lw');if(!h){h=document.createElement('div');h.id='lw';h.style.cssText='position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:50;background:#0b1620e6;color:#fff;padding:8px 14px;border-radius:10px;pointer-events:none;white-space:pre;text-align:center';document.body.appendChild(h)}
-const wt=!!P&&P.near&&!P.in&&!(L.fl===P.f&&L.state!=='moving'),at=Math.round(L.h/FH);h.style.display=wt?'block':'none';if(wt){const t='অনুগ্রহ করে অপেক্ষা করুন,\nএখন আছে '+(at>10?'R':at||'G');if(h.textContent!==t)h.textContent=t}
+// wait message: only after the lift call button was pressed on this floor
+if(!P||P.in||P.f!==window.LWF||(L.fl===P.f&&L.state!=='moving'))window.LWF=null;
+const wt=window.LWF!=null&&P.near,at=Math.round(L.h/FH);h.style.display=wt?'block':'none';if(wt){const t='অনুগ্রহ করে অপেক্ষা করুন,\nএখন আছে '+(at>10?'R':at||'G');if(h.textContent!==t)h.textContent=t}
 if(P&&P.near&&L.fl!==P.f&&!L.q.includes(P.f)&&!(L.state==='moving'&&L.tgt===P.f))L.q.unshift(P.f);
 const isN=!!window.DSEnv&&DSEnv.E.name==='night';
 if(isN!==night){night=isN;todo.length=0;wait=1;if(night)for(let f=10;f>0;f--)todo.push({f,to:0,lift:f%2===0},{f,to:0,lift:f>5&&f%2===1})}
