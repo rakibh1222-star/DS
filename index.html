@@ -89,8 +89,9 @@ list.forEach((a,k)=>{o.position.set(a[0],a[1],a[2]);o.scale.set(a[3]||1,a[4]||1,
 function pane(w,h,x,y,p){const g=new THREE.Mesh(new THREE.BoxGeometry(w,h,.03),glass);g.position.set(x,y,0);p.add(g)}
 // ground, forecourt, parking, street
 const gr=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mGrass);gr.rotation.x=-PI/2;gr.receiveShadow=true;S.add(gr);
-box(36,.1,9.5,mPave,0,.05,11.75);box(22,.06,9.5,mAsph,26,.03,11.75);box(200,.14,3.6,mPave,0,.07,18.2);box(200,.1,12,mAsph,0,.05,26);
-inst(UB,mWh,[...Array(25)].map((_,k)=>[-96+k*8,.07,26,2.4,.02,.2]),S);
+box(36,.1,9.5,mPave,0,.05,11.75);box(22,.06,9.5,mAsph,26,.03,11.75);box(200,.14,3.6,mPave,0,.07,18.2);box(200,.1,18,mAsph,0,.05,29);
+inst(UB,mWh,[...Array(25)].map((_,k)=>[-96+k*8,.11,29,2.4,.02,.2]),S);
+inst(UB,mWh,[...Array(50)].map((_,k)=>[-96+(k%25)*8,.11,k<25?24:34,2.4,.02,.12]),S);
 const lx=[-36,-24,-12,0,12,24,36];
 inst(new THREE.CylinderGeometry(.09,.09,1,10),mDk,lx.map(x=>[x,4.2,19,1,8.4,1]),S);
 inst(UB,mDk,lx.map(x=>[x,8.35,20.1,.1,.1,2.4]),S);inst(UB,mLamp,lx.map(x=>[x,8.25,21.1,.5,.12,1]),S);
@@ -2596,7 +2597,7 @@ const cars=[0xc8102e,0xf2b705,0x1565c0,0xeeeeee,0x111111,0x8e24aa].map((col,i)=>
 box(4.2,.6,1.9,paint,0,.75,0,c);box(2.2,.6,1.75,navy,-.3,1.33,0,c);box(1.7,.08,1.8,paint,-.35,1.66,0,c);
 [-1.35,1.35].forEach(x=>[-.95,.95].forEach(z=>{const t=new THREE.Mesh(tyre,mDk);t.rotation.x=PI/2;t.position.set(x,.45,z);c.add(t)}));
 [-.6,.6].forEach(z=>{box(.06,.16,.4,head,2.11,.8,z,c);box(.06,.16,.4,tail,-2.11,.8,z,c)});
-c.position.set(-90+i*31,0,26-dir*3);c.rotation.y=dir>0?0:PI;c.userData.v=dir*(7+i%3*2);city.add(c);return c});
+c.position.set(-90+i*31,0,29-dir*(i<4?2.6:6.8));c.rotation.y=dir>0?0:PI;c.userData.v=dir*(7+i%3*2);city.add(c);return c});
 let last=performance.now();(function run(n){const dt=Math.min(.05,Math.max(0,n-last)/1000);last=n;
 cars.forEach(c=>{c.position.x+=c.userData.v*dt;if(c.position.x>100)c.position.x=-100;if(c.position.x<-100)c.position.x=100});
 const e=sun.intensity<1.5?(sun.intensity<.6?1:.6):0;wm.forEach(m=>m.emissiveIntensity=e);requestAnimationFrame(run)})(last);
@@ -2675,14 +2676,17 @@ for(let f=1;f<fl;f++)[-3.2,0,3.2].forEach(x=>box(1.8,1.5,.1,win,cx+x,f*3.2+1.6,f
 box(4.6,.1,1,goods[i%4],cx+x,2.4,front+dir*.5);
 pl(S,tex(512,100,q=>{q.fillStyle=bg[i%6];q.fillRect(0,0,512,100);q.fillStyle='#fff';q.font='bold 52px "Noto Sans Bengali","Nirmala UI",sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(names[i%12],256,54,490)}),4.5,.9,cx+x,3,front+dir*.12,dir>0?0:PI)});
 window.DSX&&DSX.SC.push([cx-5,Math.min(front,front-dir*8),cx+5,Math.max(front,front-dir*8),0,h])};
-[-44,-32,-20,20,32,44].forEach((x,i)=>shop(x,35.5,-1,3+i%3));[-44,-32,-20,35,47].forEach((x,i)=>shop(x,9.5,1,3+(i+1)%3));
-box(200,.11,3.2,mPave,0,.055,33.6);
+[-68,-56,-44,-32,-20,-8,4,16,28,40,52,64].forEach((x,i)=>shop(x,41.5,-1,3+i%3));[-68,-56,-44,-32,-20,44,56,68].forEach((x,i)=>shop(x,9.5,1,3+(i+1)%3));
+// taller buildings behind the shop rows
+[...[-66,-50,-34,-18,-2,14,30,46,62].map(x=>[x,62]),[-46,-8],[-62,-6],[46,-10],[78,-6]].forEach(([x,z],i)=>{const h=16+(i*7)%18,w=11,g=new THREE.BoxGeometry(w,h,w),uv=g.attributes.uv;for(let k=0;k<uv.count;k++)uv.setXY(k,uv.getX(k)*w/10,uv.getY(k)*h/12);
+const b=new THREE.Mesh(g,wm[(i+2)%5]);b.position.set(x,h/2,z);city.add(b);box(w+.6,.5,w+.6,cream,x,h+.25,z,city)});
+box(200,.11,3.2,mPave,0,.055,39.6);
 // people (men only)
 const SC_=[0x24347a,0x1f8a46,0x7b1f3d,0x22252b,0x1e7f86,0xd9d4c8];
 const man=i=>{const ch=CCchar({boss:false,seed:500+i,shirt:SC_[i%6],pants:0x1d2026,skin:[0xc98a5e,0xb9794d,0xd39a6d][i%3],fat:.76,beard:i%3===1});const g=new THREE.Group();g.add(ch.root);const b=new THREE.Box3().setFromObject(ch.root),k=1.78/(b.max.y-b.min.y);g.scale.setScalar(k);S.add(g);
 g.userData={ch,k,st:{pose:'relaxed',expr:'neutral',speed:0,moved:0,turn:0,look:{yaw:0,pitch:0},talk:false,anger:0}};return g};
 const step=(g,dt,dist)=>{const u=g.userData;u.st.speed=dist?.8:0;u.st.moved=dist/u.k*.6;u.ch.update(Math.min(dt,.05),u.st)};
-const walk=[...Array(8)].map((_,i)=>{const g=man(i),d=i%2?1:-1;g.position.set(-50+i*14,.12,i<5?18.2+(i%2)*.6:32.35);g.rotation.y=d*PI/2;return{g,d,v:.9+(i%4)*.15}});
+const walk=[...Array(8)].map((_,i)=>{const g=man(i),d=i%2?1:-1;g.position.set(-50+i*14,.12,i<5?18.2+(i%2)*.6:38.35);g.rotation.y=d*PI/2;return{g,d,v:.9+(i%4)*.15}});
 // visitors: car stops, a man gets out and walks into the office
 const car=new THREE.Group(),paint=M(0xf2f2f2,{metalness:.6,roughness:.25});S.add(car);box(4.2,.6,1.9,paint,0,.75,0,car);box(2.3,.6,1.75,win,-.3,1.33,0,car);box(1.9,.08,1.8,paint,-.3,1.66,0,car);
 const tg=new THREE.CylinderGeometry(.42,.42,.3,16);[-1.35,1.35].forEach(x=>[-.95,.95].forEach(z=>{const w=new THREE.Mesh(tg,mDk);w.rotation.x=PI/2;w.position.set(x,.45,z);car.add(w)}));
@@ -2718,6 +2722,9 @@ const gl=M(0x9fd8ee,{transparent:true,opacity:.3}),al=M(0x2b3138,{metalness:.7,r
 [[.45,2.6],[4.6,6.55]].forEach(([a,b])=>{box(.05,2.7,b-a,gl,X,1.55,(a+b)/2,g);box(.1,2.7,.08,al,X,1.55,a,g);box(.1,2.7,.08,al,X,1.55,b,g);window.DSX&&DSX.SC.push([X-.08,a,X+.08,b,y,y+2.8])});
 box(.12,.1,6.1,al,X,2.9,3.5,g);box(.04,.55,2,gl,X,2.6,DZ,g);
 const leaves=[-1,1].map(k=>{const L=new THREE.Group();L.position.set(X,0,DZ+k*.5);g.add(L);box(.04,2.15,.98,gl,0,1.28,0,L);box(.12,.5,.04,al,0,1.25,-k*.4,L);return{L,k}});
+// 4th floor: Wholesale Bangladesh logo on both sliding door leaves
+if(f===4){const t=new THREE.TextureLoader().load(window.DSLOGO[3]);t.encoding=THREE.sRGBEncoding;const lm=new THREE.MeshBasicMaterial({map:t}),wm=new THREE.MeshBasicMaterial({color:0xffffff});
+leaves.forEach(({L})=>[1,-1].forEach(a=>{[[wm,.92,.32,.028],[lm,.86,.22,.031]].forEach(([mt,w,h,o])=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mt);p.position.set(a*o,1.6,0);p.rotation.y=a*Math.PI/2;L.add(p)})}))}
 const c=[X-.07,DZ-1,X+.07,DZ+1,y,y+2.5];window.DSX&&DSX.SC.push(c);sl.push({f,leaves,c,y,t:0})});
 // call center / executive room doors and main entrance
 const cc=(window.VISIT?VISIT.doors.filter(o=>o.cc):[]).map(o=>{const v=new THREE.Vector3(),a=new THREE.Vector3();S.updateMatrixWorld(true);o.cc.pivots.forEach(p=>a.add(p.getWorldPosition(v)));a.divideScalar(o.cc.pivots.length);return{o,x:a.x,z:a.z,near:false}});
@@ -3279,8 +3286,12 @@ b(1.9,.75,.06,0x0e2038,6,2.05,.3);sign('← VIDEO STUDIO','Studio 1: Product   S
 // ---- crew ----
 const crew=[];const person=(x,z,tx,tz,shirt,sit)=>{const g=grp(x,z,tx,tz);
  crew.push(DSreal(g,{seed:Math.abs(Math.round(x*13+z*7))+40,shirt},sit?.6:0).root)};
-person(-9.75,3.4,-5.7,3.4,0xf2f4f7,true);person(-5.7,1.45,-9,3,0x3567a8);person(-6.9,-5.9,-11,-5.2,0x2e7d6b);person(4,3.8,8,3.8,0x8c2f4a);person(.7,-1.45,.7,0,0x56616e,true);
-let t=0;const prev=window.peopleTick;window.peopleTick=(dt,n)=>{prev&&prev(dt,n);if(!F.visible)return;t+=dt||0;crew.forEach((u,i)=>{u.rotation.y=Math.sin(t*.8+i*2)*.12;u.rotation.x=Math.sin(t*1.7+i)*.02});
+person(-9.75,3.4,-5.7,3.4,0xf2f4f7,true);person(4,3.8,8,3.8,0x8c2f4a);person(.7,-1.45,.7,0,0x56616e,true);
+// studio people walking: [start x, end x, z, shirt]
+const walkers=[[-5.8,1.8,-5.2,0x2e7d6b],[1.8,-5.8,-2.8,0xc98a3d],[-6.4,1.8,1.45,0x3567a8],[1.8,-6.4,3.4,0x8c2f4a]].map(([x0,x1,z,shirt],i)=>{const g=grp(x0,z);return{g,c:DSreal(g,{seed:70+i,shirt}),x0,x1,to:x1,wait:i}});
+const walk=d=>walkers.forEach(w=>{let step=0;if(w.wait>0)w.wait-=d;else{const dx=w.to-w.g.position.x;step=Math.min(Math.abs(dx),.8*d);w.g.position.x+=Math.sign(dx)*step;w.g.rotation.y=dx>0?PI/2:-PI/2;if(Math.abs(dx)<.02){w.to=w.to===w.x1?w.x0:w.x1;w.wait=1.5+Math.random()*2}}
+w.c.update(d,{dt:d,pose:'relaxed',expr:'neutral',speed:d?step/d:0,moved:step,turn:0,look:{yaw:0,pitch:0},talk:false,anger:0})});
+let t=0;const prev=window.peopleTick;window.peopleTick=(dt,n)=>{prev&&prev(dt,n);if(!F.visible)return;t+=dt||0;walk(Math.min(dt||0,.05));crew.forEach((u,i)=>{u.rotation.y=Math.sin(t*.8+i*2)*.12;u.rotation.x=Math.sin(t*1.7+i)*.02});
 const P1=window.DSX&&DSX.F;doors.forEach(o=>{const near=P1&&P1.m==='fp'&&Math.abs(P1.y-Y)<1.5&&Math.hypot(P1.x-3,P1.z-o.z)<1.7;o.t+=((near?1:0)-o.t)*Math.min(1,(dt||0)*5);o.d.rotation.y=-o.t*1.5;o.c[4]=o.t>.6?-99:Y;o.c[5]=o.t>.6?-98:Y+3})};
 FL[8][1]='Video production: reception, product studio with AliShop showcase, presenter studio.';
 })();
