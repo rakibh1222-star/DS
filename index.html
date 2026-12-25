@@ -320,7 +320,7 @@ for(const x of ray.intersectObjects(S.children,true)){let o=x.object;while(o){if
 R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
 R.domElement.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<5){const i=pick(e);if(i&&i.t!==undefined)i.t=i.t?0:1;else if(i==='door')toggleDoor();else if(typeof i==='string'&&i[0]==='p')personClick(+i.slice(1));else if(typeof i==='string'){window.LWF=+i.slice(4);callLift(window.LWF)}else if(i>=0)select(i)}});
 R.domElement.addEventListener('dblclick',e=>{const i=pick(e);if(i!=='door'&&i>=0)goFloor(i)});
-const qs=document.getElementById('q');qs.value='High';qs.style.display='none';qs.onchange=()=>applyQ(qs.value);applyQ(qs.value);
+const qs=document.getElementById('q');qs.value='Low';qs.onchange=()=>applyQ(qs.value);applyQ(qs.value);
 addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
 let fr=0,ft=performance.now();
 let lt=performance.now();(function loop(){if(window.CCopen||!window.DSREADY){requestAnimationFrame(loop);return}requestAnimationFrame(loop);const nw=performance.now(),dt=Math.min(.05,(nw-lt)/1000);lt=nw;updLift(dt);updFollow(dt);tvTick(nw);window.peopleTick&&peopleTick(dt,nw);
