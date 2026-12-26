@@ -1362,7 +1362,7 @@ const extra=dt=>{const fp=F.m==='fp';
  plate.visible=has;arm.visible=!(use&&use.dine);if(has){if(use&&use.dine){plate.position.set(use.x,Y(9)+.78,use.z-use.dine*.45);plate.rotation.set(0,0,0)}else{C.updateMatrixWorld();plate.position.set(.17,-.33,-.62);C.localToWorld(plate.position);plate.quaternion.copy(C.quaternion);plate.rotateX(.35)}}
  if(use&&use.dine&&food.length){b1.textContent='🍴 খান';b1.style.display=''}};
 function main(){if(!drive&&use&&use.dine){eat();return}if(!drive&&!use&&near&&near.act){near.act();return}if(drive){tp=!tp;return}if(use){if(use.mv&&use.lv!==undefined)use.lv=(use.lv+1)%6;else if(use.t>=1){use.t=0;use.reps++}return}
- if(!near)return;F.yaw=0;F.pitch=0;if(near.g){tp=true;drive=near;score=0;coins.forEach(c=>c.visible=true);drive.v=0;drive.on=false;drive.c[4]=drive.c[5]=-99}else{use=near;use.from=[F.x,F.z];npc(use,false);F.yaw=use.yaw;F.pitch=use.pit}}
+ if(!near)return;F.yaw=0;F.pitch=0;if(near.g){tp=true;drive=near;score=0;coins.forEach(c=>c.visible=false);drive.v=0;drive.on=false;drive.c[4]=drive.c[5]=-99}else{use=near;use.from=[F.x,F.z];npc(use,false);F.yaw=use.yaw;F.pitch=use.pit}}
 function quit(){if(drive){const v=drive,p=v.g.position,r=v.g.rotation.y;DSDRV.rest(v,VM.get(v.g));park(v);F.yaw=r-PI/2;
  const side=[-1,1].map(s=>[p.x+s*(v.w+.6)*Math.sin(r),p.z+s*(v.w+.6)*Math.cos(r)]),q=side.find(q=>!SCc.some(c=>c[4]<p.y+1.3&&c[5]>p.y+.3&&q[0]>c[0]-.3&&q[0]<c[2]+.3&&q[1]>c[1]-.3&&q[1]<c[3]+.3))||side[0];F.x=q[0];F.z=q[1];drive=null}
  if(use){npc(use,true);F.x=use.from[0];F.z=use.from[1];F.y=use.y;use=null}coins.forEach(c=>c.visible=false)}
@@ -1384,7 +1384,7 @@ window.peopleTick=(dt,n)=>{prev&&prev(dt,n);window.DSDrive=drive;window.DSTP=tp;
  if(drive){const v=drive,p=v.g.position,fw=v.on?k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown')-(F.jy||0)+pad.KeyW-pad.KeyS:0,st=k('KeyD')+k('ArrowRight')-k('KeyA')-k('ArrowLeft')+(F.jx||0)+pad.KeyD-pad.KeyA,d=Math.min(dt,.05);
   const th=clamp1(fw),nit=(F.run||keys.ShiftLeft)&&th>.1;
   DSDRV.step(v,VM.get(v.g),{th,steer:clamp1(st),nit},d);DSDRV.camera(v,tp,d,F);
-   coins.forEach(c=>{c.rotation.y+=d*3;if(c.visible&&Math.hypot(c.position.x-p.x,c.position.z-p.z)<1.7){c.visible=false;score++;if(score%20===0)coins.forEach(k=>k.visible=true)}});
+   coins.forEach(c=>{c.rotation.y+=d*3;if(c.visible&&Math.hypot(c.position.x-p.x,c.position.z-p.z)<1.7){c.visible=false;score++;if(score%20===0)coins.forEach(k=>k.visible=false)}});
   F.x=p.x;F.z=p.z;F.y=p.y;F.vx=F.vz=F.vy=0;txt=v.n+' • '+Math.round(Math.abs(v.v)*3.6)+' km/h • '+DSDRV.hud(v)+' • 🪙 '+score;a=tp?'ফ্রন্ট ভিউ':'ড্যাশবোর্ড ভিউ';c='নামুন';if(!v.on)txt=v.n+' • START চাপুন'}
  else if(use){const s=use;F.x=s.x;F.z=s.z;F.y=s.y;F.vx=F.vz=F.vy=0;
   if(s.lv!==undefined){s.p+=dt*s.lv*.7;s.d+=dt*s.lv*1.5/1000;s.mv(s.p);txt=s.n+' • গতি '+s.lv+' • '+s.d.toFixed(2)+' km';a='গতি বাড়ান'}
@@ -4918,7 +4918,7 @@ function place(){const F=DSX.F;F.ap=[];Object.assign(F,{x:DEST.x,z:DEST.z,y:DEST
 function say(i){line=i;shown=0;clock=0;text.textContent='';talk(true);show(next,true);show(ok,false)}
 function converse(){set('talk');say(0)}
 function jump(){if(state!=='travel'&&state!=='starting')return;set('skipping');DSX.F.ap=[];const id=run;fade.style.opacity=1;setTimeout(()=>{if(id!==run)return;place();converse();fade.style.opacity=0},380)}
-function start(){if(state==='idle'&&window.DSCareer&&DSCareer.manager()){DSCareer.profile();return}if(state!=='idle'||!window.DSREADY||!window.DSX)return;run++;set('travel');if(document.exitPointerLock)document.exitPointerLock();
+function start(){if(window.DSCareer&&DSCareer.manager()){task.textContent='TASK';DSCareer.next();return}if(state!=='idle'||!window.DSREADY||!window.DSX)return;run++;set('travel');if(document.exitPointerLock)document.exitPointerLock();
  const F=DSX.F;DSX.enter('fp');const n=DSX.nav,f=n.fl();
  if(f===DEST.floor){jump();return}
  F.ap=[...(f>0?n.ride(f,0):[]),{d:()=>n.routeTo(n.nd([7.85,-1]))},...n.ride(0,DEST.floor),{go:[7.85,.6]},{go:[DEST.x,.6]},{go:[DEST.x,2.4]},{go:[DEST.x,DEST.z]},{f:[DEST.x,DEST.floor*FH+1.3,5.4]}]}
@@ -4927,7 +4927,7 @@ function tick(dt){const F=window.DSX&&DSX.F;if(!F)return;
  if(state==='travel'){F.jx=F.jy=0;if(!F.ap.length){const there=Math.hypot(F.x-DEST.x,F.z-DEST.z)<.5&&Math.abs(F.y-DEST.floor*FH-.2)<.6;if(there){F.yaw=DEST.yaw;F.pitch=DEST.pitch;converse()}else jump()}}
  else if(state==='talk'&&shown<LINES[line].length){clock+=dt;shown=Math.min(LINES[line].length,Math.floor(clock*38));text.textContent=LINES[line].slice(0,shown);if(shown===LINES[line].length)done()}}
 function done(){talk(false);const last=line===LINES.length-1;show(next,!last);show(ok,last)}
-task.onclick=start;skip.onclick=jump;quit.onclick=stop;
+task.onclick=start;skip.onclick=jump;quit.onclick=()=>{stop();DSHome()};
 next.onclick=()=>{if(shown<LINES[line].length){shown=LINES[line].length;text.textContent=LINES[line];done()}else say(line+1)};
 ok.onclick=()=>{talk(undefined);set('accepted');DSJOB.start()};
 window.DSMS={reset:()=>set('idle'),retry(){run++;DSX.enter('fp');place();converse()}};
@@ -4935,6 +4935,10 @@ window.DSMS={reset:()=>set('idle'),retry(){run++;DSX.enter('fp');place();convers
 set('idle');
 const prev=window.peopleTick;window.peopleTick=(dt,n)=>{prev&&prev(dt,n);tick(Math.min(dt||0,.05))};
 })();</script>
+<script id="RING">(()=>{const M={};window.DSRing=(k,a)=>{let m=M[k];if(!a){if(m)m.visible=false;return}
+if(!m){m=M[k]=new THREE.Group();const mat=o=>new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:o,depthWrite:false,side:THREE.DoubleSide});
+[[new THREE.RingGeometry(.85,1,40),.95],[new THREE.CircleGeometry(.85,40),.22]].forEach(([g,o])=>{const x=new THREE.Mesh(g,mat(o));x.rotation.x=-Math.PI/2;m.add(x)});S.add(m)}
+m.visible=true;m.position.set(a[0],a[1],a[2]);m.scale.set(a[3],1,a[3])}})();</script>
 <script id="JOB">(()=>{
 const CFG={minutes:Number(new URLSearchParams(location.search).get('minutes'))||5},HQ=[20.5,10],DESK={x:3.2,z:3.75};
 let st='off',end=0,office=null,staff=null,beacon=null,panelOn='',t=0,job=null,leg=0,total=0;
@@ -4964,45 +4968,47 @@ const STEPS=()=>({drive:[1,'Take a car or bike and drive to the '+SITES[(job.sto
 function button(k,label,fn){if(panelOn===k)return;panelOn=k;act.style.display=k?'block':'none';if(!k)return;act.textContent=label;act.onclick=fn;if(document.exitPointerLock)document.exitPointerLock()}
 function goStop(){build(job.stops[leg][0]);st='drive';beacon.visible=true}
 function start(j){job=j||EMPLOYEE;leg=0;total=job.minutes*60000;end=Date.now()+total;hud.style.display='block';end_.style.display='none';goStop()}
-function clear(){button('');hud.style.display='none';if(beacon)beacon.visible=false;gps(null)}
+function clear(){window.DSRing&&DSRing('job');button('');hud.style.display='none';if(beacon)beacon.visible=false;gps(null)}
 const btn=(txt,fn)=>{const b=document.createElement('button');b.textContent=txt;b.style.cssText='display:block;margin:14px auto;padding:12px 24px;font:700 16px system-ui';b.onclick=fn;end_.appendChild(b);return b};
 function screen(text){end_.style.display='block';end_.style.overflow='auto';end_.style.padding='12vh 20px 20px';end_.textContent='';const d=document.createElement('div');d.id='jobText';d.style.whiteSpace='pre-line';d.textContent=text;end_.appendChild(d);if(document.exitPointerLock)document.exitPointerLock();return d}
 const close=()=>{end_.style.display='none'};
 function fail(){if(window.DSDrive)dispatchEvent(new KeyboardEvent('keydown',{code:'KeyX'}));st='lost';clear();screen('Mission failed. Time expired.');btn('Retry mission',()=>{close();st='off';job===EMPLOYEE?DSMS.retry():start(job)}).id='jobBtn';if(job!==EMPLOYEE)btn('Close',()=>{close();st='off'})}
 function submit(){const left=end-Date.now();if(left<=0){fail();return}const score=Math.round(70+30*left/total),before={...career};clear();st='won';career.done[job.id]=(career.done[job.id]||0)+1;career.score=Math.max(career.score,score);
- const promote=job===EMPLOYEE&&!manager();if(promote){career.rank='Manager';career.level=2;career.salary=45000}save();
- if(job!==EMPLOYEE){screen(`Report filed: ${job.title}\nPerformance score ${score}/100`);btn('Close',()=>{close();st='off'}).id='jobBtn';return}
- talkOn(['চমৎকার কাজ! আপনি সময়ের মধ্যেই কাজটি শেষ করেছেন। আপনার পারফরম্যান্স সত্যিই প্রশংসনীয়।',...(promote?['আপনার নিষ্ঠা ও দক্ষতার জন্য কোম্পানির ম্যানেজমেন্ট আপনাকে ম্যানেজার পদে পদোন্নতি দেওয়ার সিদ্ধান্ত নিয়েছে।']:[])],()=>{DSMS.reset();st='off';if(promote)celebrate(before,score)})}
+ const promote=job===EMPLOYEE&&!manager();if(promote){career.rank='Manager';career.title='Deputy Manager';career.level=2;career.salary=30000}save();
+ if(job!==EMPLOYEE){screen(job.id==='branch'?`🎉 অভিনন্দন! ম্যানেজার স্যারের কাজ শেষ।\nপদোন্নতি: Assistant Manager\nস্কোর ${score}/100\n\nএবার জিমে যান।`:`Report filed: ${job.title}\nPerformance score ${score}/100`);btn('Close',()=>{close();st='off'}).id='jobBtn';return}
+ talkOn(['চমৎকার কাজ! আপনি সময়ের মধ্যেই কাজটি শেষ করেছেন। আপনার পারফরম্যান্স সত্যিই প্রশংসনীয়।',...(promote?['আপনার নিষ্ঠা ও দক্ষতার জন্য কোম্পানির ম্যানেজমেন্ট আপনাকে ডেপুটি ম্যানেজার পদে পদোন্নতি দেওয়ার সিদ্ধান্ত নিয়েছে।']:[])],()=>{DSMS.reset();st='off';if(promote)celebrate(before,score)})}
 function talkOn(lines,done){let i=0;const show=()=>{const d=screen(''),who=()=>(window.DSIDLE||[]).find(e=>window.DSMEN&&DSMEN['Ferdous Alam']&&e.c.root===DSMEN['Ferdous Alam'].p.children[0]);end_.style.background='linear-gradient(transparent 50%,#0b1620f2 62%)';end_.style.padding='64vh 20px 20px';end_.style.font='600 17px system-ui';let n=0;const e=who();if(e)e.say=true;
   const type=setInterval(()=>{d.textContent='Ferdous Alam, Assistant Manager\n'+lines[i].slice(0,++n);if(n>=lines[i].length){clearInterval(type);if(e)e.say=false;btn('পরবর্তী',()=>{if(e)e.say=undefined;if(++i<lines.length)show();else{end_.style.background='#0b1620f2';end_.style.font='700 20px system-ui';close();done()}}).id='jobNext'}},26)};show()}
-function celebrate(b,score){screen(`🎉 Congratulations, you are promoted!\n\nPrevious position: ${b.rank}\nNew position: Manager\nSalary: ৳${b.salary.toLocaleString()} → ৳${career.salary.toLocaleString()}\nPerformance score: ${score}/100\nCareer level: ${b.level} → ${career.level}\n\nUnlocked: your Manager office and 3 mission categories.${saved?'':'\n\nThis browser blocked saving, so progress will be lost on reload.'}`);
+function celebrate(b,score){screen(`🎉 Congratulations, you are promoted!\n\nPrevious position: ${b.rank}\nNew position: Deputy Manager\nSalary: ৳${b.salary.toLocaleString()} → ৳${career.salary.toLocaleString()}\nPerformance score: ${score}/100\nCareer level: ${b.level} → ${career.level}\n\nNext: lunch, then the Manager will call you.${saved?'':'\n\nThis browser blocked saving, so progress will be lost on reload.'}`);
  for(let i=0;i<60;i++){const c=document.createElement('i');c.style.cssText=`position:absolute;top:0;left:${Math.random()*100}%;width:8px;height:14px;background:hsl(${i*47},90%,60%)`;end_.appendChild(c);if(c.animate)c.animate([{transform:'translateY(-20px)'},{transform:`translateY(100vh) rotate(${Math.random()*900}deg)`}],{duration:1800+Math.random()*1800,fill:'forwards'})}
  btn('Continue',close).id='jobBtn';badge()}
-function profile(){screen(`Career profile\nPosition: ${career.rank}\nCareer level: ${career.level}\nSalary: ৳${career.salary.toLocaleString()}\nBest score: ${career.score||'none yet'}\nMissions completed: ${Object.values(career.done).reduce((a,b)=>a+b,0)}${manager()?'\n\nTake Manager missions at your desk in the Manager office, floor 7.':'\n\nComplete the TASK mission to earn a promotion.'}`);btn('Close',close).id='pClose';
- if(career.rank!==FRESH.rank&&(st==='off'||st==='won'))btn('Reset career',function(){if(this.dataset.sure){career={...FRESH,done:{}};save();badge();close()}else{this.dataset.sure=1;this.textContent='Tap again to erase progress'}})}
+function profile(){screen(`Career profile\nPosition: ${career.title||career.rank}\nCareer level: ${career.level}\nSalary: ৳${career.salary.toLocaleString()}\nBest score: ${career.score||'none yet'}\nMissions completed: ${Object.values(career.done).reduce((a,b)=>a+b,0)}${manager()?'\n\nTake Manager missions at your desk in the Manager office, floor 7.':'\n\nComplete the TASK mission to earn a promotion.'}`);btn('Close',close).id='pClose';
+ if(career.rank!==FRESH.rank&&(st==='off'||st==='won'))btn('Reset career',function(){if(this.dataset.sure){career={...FRESH,done:{}};save();window.DSGM&&DSGM.reset();badge();close()}else{this.dataset.sure=1;this.textContent='Tap again to erase progress'}})}
 function board(){screen('Manager mission board');MANAGER.forEach(m=>btn(`${m.cat}: ${m.title} (${m.minutes} min)${career.done[m.id]?' ✓':''}`,()=>{close();start(m)}).id='m_'+m.id);btn('Close',close)}
-const chip=el(box+'left:12px;top:calc(42% + 56px);z-index:64;cursor:pointer','button');chip.id='jobChip';chip.onclick=profile;const badge=()=>{chip.style.display='block';chip.textContent='👤 '+career.rank};badge();
+const chip=el(box+'left:12px;top:calc(42% + 56px);z-index:64;cursor:pointer','button');chip.id='jobChip';chip.onclick=profile;const badge=()=>{chip.style.display='block';chip.textContent='👤 '+(career.title||career.rank)};badge();
 let lock=null,plate=null;
 function office7(){const Y=7*FH;if(!manager()&&!lock){lock=[-.97,1.3,.27,1.5,Y,Y+3];DSX.SC.push(lock);if(window.floors&&floors[7]){plate=new THREE.Mesh(new THREE.BoxGeometry(1.2,.35,.2),new THREE.MeshBasicMaterial({color:0xc0392b}));plate.position.set(-.35,1.4,1.4);floors[7].add(plate)}}
  if(manager()&&lock){DSX.SC.splice(DSX.SC.indexOf(lock),1);lock=null;if(plate)plate.visible=false}}
 function tick(dt){if(!window.DSX)return;office7();t+=dt;const F=DSX.F,v=window.DSDrive,on=(x,z,r)=>!v&&F.m==='fp'&&Math.abs(F.y-7*FH-.2)<.8&&Math.hypot(F.x-x,F.z-z)<r;
  if(staff&&!v)staff.update(dt,{dt,pose:'relaxed',expr:'neutral',speed:0,moved:0,turn:0,look:{yaw:Math.sin(t*.5)*.2,pitch:0},talk:st==='collect',anger:0});
- if(st==='off'||st==='won'||st==='lost'){const free=end_.style.display==='none';if(free&&manager()&&(!window.DSLUNCH||DSLUNCH.missionsOpen())&&on(MD.x,MD.z,1.5))button('b','Open mission board',board);else if(free&&manager()&&on(1*3.2,3.75,1.5))button('a','Talk to Assistant Manager',()=>talkOn(['আপনাকে দেখে ভালো লাগলো, ম্যানেজার সাহেব। আপনার অফিসে মিশন বোর্ড প্রস্তুত আছে।'],()=>{}));else button('');return}
+ if(st==='off'||st==='won'||st==='lost'){const free=end_.style.display==='none';if(free&&manager()&&(!window.DSLUNCH||DSLUNCH.missionsOpen())&&on(MD.x,MD.z,1.5))button('');else if(free&&manager()&&on(1*3.2,3.75,1.5))button('a','Talk to Assistant Manager',()=>talkOn(['আপনাকে দেখে ভালো লাগলো, ম্যানেজার সাহেব। আপনার অফিসে মিশন বোর্ড প্রস্তুত আছে।'],()=>{}));else button('');return}
  const left=end-Date.now();if(left<=0){fail();return}
- const toHQ=st==='back'||st==='desk'||st==='submit',p=v?v.g.position:F,tg=toHQ?HQ:office,d=Math.hypot(p.x-tg[0],p.z-tg[1]),desk=job===EMPLOYEE?DESK:MD;
- if(st==='drive'&&v&&d<30)st='park';
+ const toHQ=st==='back'||st==='desk'||st==='submit',p=v?v.g.position:F,tg=toHQ?HQ:office,d=Math.hypot(p.x-tg[0],p.z-tg[1]),desk=job===EMPLOYEE?DESK:job.desk||MD;if(job.id==='branch')F.ap=[];
+ if(st==='drive'&&v&&Math.hypot(p.x-office[0],p.z-29)<9)st='exit';
  if(st==='park'){if(!v||d>35)st='drive';else if(Math.abs(v.v||0)<.5)st='exit'}
  if(st==='exit'){if(!v)st='walk';else if(d>35)st='drive'}
  if(st==='walk'&&!v&&d<4&&F.y<1.5)st='collect';
  if(st==='collect'&&(v||d>5))st='walk';
- if(st==='back'&&!v&&Math.abs(F.x)<12&&Math.abs(F.z)<7)st='desk';
+ if(st==='back'&&(Math.hypot(p.x-HQ[0],p.z-HQ[1])<9||!v&&Math.abs(F.x)<12&&Math.abs(F.z)<7))st='desk';
+ DSRing('job',st==='drive'?[office[0],.25,29,9]:st==='back'?[HQ[0],.25,HQ[1],9]:st==='desk'||st==='submit'?[desk.x,7*FH+.23,desk.z,1.2]:[office[0],.25,office[1],4]);
  const atDesk=on(desk.x,desk.z,2);if(st==='desk'&&atDesk)st='submit';if(st==='submit'&&!atDesk)st='desk';
  if(st==='collect')button('c'+leg,job.stops[leg][1],()=>{button('');beacon.visible=false;if(++leg<job.stops.length)goStop();else st='back'});else if(st==='submit')button('s',job===EMPLOYEE?'Talk to Assistant Manager':'File report',submit);else button('');
  gps(v&&d>16?tg:null);
  let way='';if(!v&&!toHQ){const a=Math.atan2(-(tg[0]-F.x),-(tg[1]-F.z))-F.yaw,i=((Math.round(a/(Math.PI/4))%8)+8)%8;way='  '+['↑','↖','←','↙','↓','↘','→','↗'][i]}
  const S=STEPS()[st]||STEPS().drive,sec=Math.ceil(left/1000);
  hud.textContent=`${job.title}\n⏱ ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}   Step ${S[0]}/8\n${S[1]}\nDestination: ${toHQ?'Digital Seba HQ':SITES[job.stops[leg][0]].n}\nDistance: ${Math.round(d)} m${way}`}
-window.DSCareer={manager,profile,get data(){return career}};
+const mgrDone=()=>MANAGER.some(m=>career.done[m.id]);
+window.DSCareer={sync(t,sal,lv){if(career.title===t)return;Object.assign(career,{title:t,salary:sal,level:lv});save();badge()},manager,profile,next(){if(window.DSGM&&DSGM.running())DSGM.open();else if(['off','won','lost'].includes(st))window.DSNext&&DSNext();else profile()},get data(){return career}};
 window.DSJOB={start,abort(){clear();st='off';DSX.F.ap=[]},CFG,get state(){return st}};
 const prev=window.peopleTick;window.peopleTick=(dt,n)=>{prev&&prev(dt,n);tick(Math.min(dt||0,.05))};
 })();</script>
@@ -5014,12 +5020,13 @@ body:not(.free-fp) #navui :is(select,button){display:none!important}
 #msExit{position:fixed;display:none;color:#fff;font:700 14px system-ui;background:#0b1620e6;border:2px solid #12c4ff;border-radius:10px;padding:8px 12px}
 #msExit{left:12px;top:46%;z-index:68;border-color:#ff4d3d}`;
 document.head.appendChild(css);
-const x=document.createElement('button');x.id='msExit';x.textContent='✕ টাস্ক বন্ধ';document.body.appendChild(x);x.onclick=()=>DSJOB.abort();
+const x=document.createElement('button');x.id='msExit';x.textContent='✕ টাস্ক বন্ধ';document.body.appendChild(x);window.DSHome=()=>{if(window.DSDrive)dispatchEvent(new KeyboardEvent('keydown',{code:'KeyX'}));DSX.leave();document.getElementById('vReset').click()};
+x.onclick=()=>{if(window.DSGM&&DSGM.running())DSGM.quit();else{DSJOB.abort();DSHome()}};
 let wasIn=false,wasDoor=false;
 const prev=window.peopleTick;window.peopleTick=(dt,n)=>{prev&&prev(dt,n);
  const F=window.DSX&&DSX.F;if(!F)return;
  const job=!['off','won','lost'].includes(window.DSJOB?DSJOB.state:'off'),ms=['travel','starting','skipping','talk'].includes(window.DSMSstate),task=job||ms;
- document.body.classList.toggle('in-task',task);document.body.classList.toggle('auto',['travel','starting','skipping'].includes(window.DSMSstate));x.style.display=job?'block':'none';
+ document.body.classList.toggle('in-task',task);document.body.classList.toggle('auto',['travel','starting','skipping'].includes(window.DSMSstate));x.style.display=job||window.DSGM&&DSGM.running()?'block':'none';
  document.body.classList.toggle('free-fp',!task&&!!window.DSDrive&&!window.DSTP&&F.m==='fp');
  const foot=task&&!window.DSDrive&&F.m==='fp',inX=F.x>7&&F.x<8.7,inside=foot&&inX&&F.z>-3.9&&F.z<-2.05,door=foot&&inX&&F.z>=-2.05&&F.z<-.6;
  if(job){const f=Math.round((F.y-.2)/FH);
@@ -5046,7 +5053,7 @@ const set=s=>{D.s=s;save()},F=()=>DSX.F,floor=()=>Math.round((F().y-.2)/FH);
 const close=()=>{ui.style.display='none';ui.innerHTML=''};
 function panel(text,btns,bottom){ui.innerHTML='';ui.style.display='block';const b=document.createElement('div');b.id='lnBox';b.style.marginTop=bottom?'55vh':'8vh';b.textContent=text;ui.appendChild(b);
  (btns||[]).forEach(([t,f,c])=>{const x=document.createElement('button');x.className='lb';x.textContent=t;if(c)x.style.background=c;x.onclick=f;b.appendChild(x)});if(document.exitPointerLock)document.exitPointerLock();return b}
-const talk=(lines,done,i=0)=>panel(lines[i][0]+'\n“'+lines[i][1]+'”\n',[['Next',()=>i+1<lines.length?talk(lines,done,i+1):done()]],true);
+const talk=(lines,done,i=0)=>panel(lines[i][0]+'\n“'+lines[i][1]+'”\n',[['পরবর্তী',()=>i+1<lines.length?talk(lines,done,i+1):done()]],true);
 // ---- first-person tray ----
 const T=THREE,tray=new T.Group(),items=new T.Group();tray.visible=false;S.add(tray);
 const part=(g,m,c,x,y,z,p)=>{const o=new T.Mesh(g,new T.MeshStandardMaterial({color:c,roughness:.5}));o.position.set(x,y,z);(p||tray).add(o);return o};
@@ -5058,10 +5065,14 @@ let anim=0;
 // ---- audio ----
 let ac,ring=0;const beep=()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();[0,.25].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.18)})}catch(e){}navigator.vibrate&&navigator.vibrate(200)};
 const hush=()=>{clearInterval(ring);ring=0};
-function incoming(){set('MANAGER_CALL_INCOMING');hush();beep();ring=setInterval(beep,1500);
- const b=panel('Incoming call…\nMANAGER\n'+BOSS,[['ANSWER',answer,'#1e8e4e'],['DECLINE',()=>{hush();close();D.declined=1;save()},'#b3362b']]);
- const f=document.createElement('div');f.id='lnFace';f.innerHTML='<svg viewBox="0 0 100 100" width="110"><circle cx="50" cy="50" r="50" fill="#35587a"/><circle cx="50" cy="42" r="21" fill="#c08a62"/><path d="M29 38Q32 14 52 18T71 40Q58 27 29 38" fill="#17120f"/><path d="M18 90Q22 66 50 66T82 90Q50 108 18 90" fill="#14213d"/><path d="M45 67h10l-5 24z" fill="#b3362b"/></svg>';b.prepend(f)}
-function answer(){hush();D.declined=0;set('MANAGER_CALL_ANSWERED');const M='📞 Manager',P='You';talk([[M,'Hello! Where are you now?'],[P,'Sir, I am at the cafeteria. I was just taking lunch.'],[M,'Okay. Please come to my office after collecting your lunch. I have an important new assignment for you.'],[P,'Sure, sir. I am coming.']],()=>{set('GO_TO_MANAGER_ROOM');panel('🔔 Manager wants to see you.\nDestination: Manager’s Office (floor 7).\nWalk there yourself.',[['OK',close]])})}
+function ringUI(role,name,yes,no){hush();beep();ring=setInterval(beep,1500);
+ const b=panel('কল আসছে…\n'+role+'\n'+name,[['কল ধরুন',()=>{hush();yes()},'#1e8e4e'],['কেটে দিন',()=>{hush();close();no()},'#b3362b']]);const f=document.createElement('div');f.id='lnFace';f.textContent='📞';f.style.cssText='font-size:56px;line-height:110px';b.prepend(f)}
+function incoming(){set('MANAGER_CALL_INCOMING');ringUI('ম্যানেজার',BOSS,answer,()=>{D.declined=1;save()})}
+const GM='Md. Sohan Miah',MDN='Md. Shamim Al Mamun';
+function gmCard(){panel('GM স্যারের নতুন কাজ\nজরুরি কর্পোরেট সংকট\nসময় ১২ মিনিট, ৮টি ধাপ। নিজে গাড়ি চালাবেন ও হাঁটবেন।',[['কাজ গ্রহণ করুন',()=>{D.gmNo=1;save();close();DSGM.start()},'#1e8e4e'],['পরে',()=>{D.gmNo=1;save();close()}]])}
+function gmCall(){ringUI('জেনারেল ম্যানেজার',GM,()=>talk([['📞 GM স্যার','অভিনন্দন! আমাদের দুটি শাখায় জরুরি সমস্যা হয়েছে। দায়িত্বটা আপনাকে দিচ্ছি।'],['আপনি','জি স্যার, আমি প্রস্তুত।']],gmCard),()=>{D.gmNo=1;save()})}
+window.DSNext=()=>{const c=DSCareer.data,m=DSGM.passed()?'সব কাজ শেষ। অভিনন্দন!':c.done.branch?'এবার জিমে যান (১০ তলা)। সেখানে GM স্যার কল দেবেন।':D.s==='LUNCH_UNLOCKED'||D.s==='COLLECTING_LUNCH'?'এবার লাঞ্চ করুন। ম্যানেজার স্যার কল দেবেন।':'এবার ম্যানেজার স্যারের অফিসে যান (৭ তলা)।';panel(m,[['OK',close]])};
+function answer(){hush();D.declined=0;set('MANAGER_CALL_ANSWERED');const M='📞 ম্যানেজার স্যার',P='আপনি';talk([[M,'হ্যালো! আপনি এখন কোথায়?'],[P,'স্যার, আমি ক্যাফেটেরিয়ায়। লাঞ্চ করছিলাম।'],[M,'ঠিক আছে। লাঞ্চ শেষে আমার অফিসে আসুন। আপনার জন্য একটি জরুরি কাজ আছে।'],[P,'জি স্যার, আসছি।']],()=>{set('GO_TO_MANAGER_ROOM');panel('🔔 ম্যানেজার স্যার আপনাকে ডেকেছেন।\nগন্তব্য: ম্যানেজার অফিস (৭ তলা)।\nনিজে হেঁটে যান।',[['OK',close]])})}
 // ---- travel to the buffet ----
 let run=0;
 function arrive(){const f=F();f.ap=[];Object.assign(f,{x:1.2,z:-3.5,y:CAF*FH+.2,vx:0,vy:0,vz:0,gr:1,yaw:0,pitch:-.3,amp:0,bl:1});close();set('COLLECTING_LUNCH')}
@@ -5069,25 +5080,28 @@ function start(){DSX.enter('fp');set('GOING_TO_CAFETERIA');const f=F(),n=DSX.nav
  const k=n.fl();if(k===CAF){arrive();return}
  f.ap=[...(k===7&&f.z>1?[{go:[f.x,.6]},{go:[7.85,.6]}]:k===0?[{d:()=>n.routeTo(n.nd([7.85,-1]))}]:[]),...n.ride(k,CAF),{go:[7.85,-.4]},{go:[4,-1.5]},{go:[1.2,-3.5]}];
  panel('Going to the buffet lunch floor…',[['SKIP ⏭',arrive]],true)}
-go.onclick=()=>{if(D.s==='LUNCH_UNLOCKED')start();else if(D.s==='MANAGER_CALL_INCOMING')incoming()};
+go.onclick=()=>{if(go.textContent.includes('GM স্যার'))gmCard();else if(D.s==='LUNCH_UNLOCKED')start();else if(D.s==='MANAGER_CALL_INCOMING')incoming()};
 function choose(){const b=panel('Buffet counter: choose your lunch\n'),sel=new Set([0]);
  FOODS.forEach(([n],i)=>{const x=document.createElement('button');x.className='lb';x.textContent=n;if(!i)x.classList.add('on');x.onclick=()=>x.classList.toggle('on')?sel.add(i):sel.delete(i);b.appendChild(x)});
  const t=document.createElement('button');t.className='lb';t.textContent='Take Lunch ✔';t.style.cssText='display:block;margin:12px auto;background:#d4af37;color:#111';t.onclick=()=>{if(!sel.size||D.s!=='COLLECTING_LUNCH')return;D.food=[...sel];save();fill();close();anim=.01};b.appendChild(t)}
 // ---- manager office ----
-const MGR='Manager, '+BOSS;
-function meet(){set('MANAGER_DIALOGUE');talk([[MGR,'Good job completing your previous assignment. I have a more important responsibility for you now.'],[MGR,'I want you to visit one of our branches, inspect the operations and bring me a detailed report.']],()=>{set('MANAGER_TASK_AVAILABLE');card()})}
-function card(){panel('NEW MISSION\nBranch Inspection Report\nDestination: West branch office\nDeadline: 10 minutes\n\n1. Drive there yourself.\n2. Inspect operations at reception.\n3. Return and file your report in the Manager office.\n',[['ACCEPT TASK',accept,'#1e8e4e'],['Later',close]])}
-const job=m=>({id:'branch',cat:'Operations',title:'Branch Inspection Report',minutes:m,stops:[['west','Inspect branch operations']]});
+const MGR='ম্যানেজার, আবদুল্লাহ আল নোমান';
+function meet(){set('MANAGER_DIALOGUE');talk([[MGR,'আগের কাজটি ভালোভাবে শেষ করেছেন। এবার আপনাকে আরও বড় দায়িত্ব দিচ্ছি।'],[MGR,'ওয়েস্ট ব্রাঞ্চ পরিদর্শন করে আমাকে বিস্তারিত রিপোর্ট দিন।']],()=>{set('MANAGER_TASK_AVAILABLE');card()})}
+function card(){panel('ম্যানেজার স্যারের নতুন কাজ\nব্রাঞ্চ পরিদর্শন রিপোর্ট, সময় ১০ মিনিট\n\n১. নিজে গাড়ি চালিয়ে ওয়েস্ট ব্রাঞ্চে যান।\n২. রিসেপশনে কার্যক্রম পরিদর্শন করুন।\n৩. ম্যানেজার অফিসে রিপোর্ট জমা দিন।',[['কাজ গ্রহণ করুন',accept,'#1e8e4e'],['পরে',close]])}
+const job=m=>({id:'branch',cat:'Operations',title:'ব্রাঞ্চ পরিদর্শন রিপোর্ট',minutes:m,stops:[['west','ব্রাঞ্চ পরিদর্শন করুন']]});
 function accept(){close();D.deadline=Date.now()+600000;set('MANAGER_TASK_ACTIVE');DSJOB.start(job(10))}
 let later=false,resumed=false;
 const prev=window.peopleTick;window.peopleTick=(dt,n)=>{prev&&prev(dt,n);if(!window.DSX||!window.DSCareer||!window.DSJOB||!window.DSREADY)return;
  const f=F(),c=DSCareer.data,free=['off','won','lost'].includes(DSJOB.state),jobEnd=document.getElementById('jobEnd').style.display!=='none';
  if(c.rank!=='Manager'){if(D.s){D={s:'',food:[],deadline:0};save();close();hush();tray.visible=false}}
- else if(!D.s&&free&&!jobEnd){set(Object.keys(c.done).some(k=>k!=='delivery')?'DONE':'ASSISTANT_TASK_COMPLETED')}
- if(D.s==='ASSISTANT_TASK_COMPLETED')set('LUNCH_UNLOCKED');
- if(D.s==='MANAGER_TASK_ACTIVE'){if(c.done.branch)set('DONE');else if(free&&!resumed){const m=(D.deadline-Date.now())/60000;if(m>0)DSJOB.start(job(m));else set('MANAGER_TASK_AVAILABLE')}else if(DSJOB.state==='off'&&!jobEnd)set('MANAGER_TASK_AVAILABLE');resumed=true}else resumed=true;
+ else if(!window.DSGM)return;
+ else{const done=c.done.branch;DSCareer.sync(done?(DSGM.passed()?'Manager':'Assistant Manager'):'Deputy Manager',done?(DSGM.passed()?45000:35000):30000,done?(DSGM.passed()?4:3):2);
+  if(!done&&['','ASSISTANT_TASK_COMPLETED','DONE'].includes(D.s))set('LUNCH_UNLOCKED');else if(done&&D.s!=='DONE')set('DONE')}
+ if(D.s==='MANAGER_TASK_ACTIVE'){if(free&&!resumed){const m=(D.deadline-Date.now())/60000;if(m>0)DSJOB.start(job(m));else set('MANAGER_TASK_AVAILABLE')}else if(DSJOB.state==='off'&&!jobEnd)set('MANAGER_TASK_AVAILABLE');resumed=true}else resumed=true;
  const s=D.s,walking=s==='GO_TO_MANAGER_ROOM'||s==='MANAGER_TASK_AVAILABLE',open=ui.style.display==='block',fp=f.m==='fp'&&!window.DSDrive;
- let g='';if(free&&!jobEnd&&!open){if(s==='LUNCH_UNLOCKED')g='LUNCH';else if(s==='MANAGER_CALL_INCOMING'&&D.declined)g='📞 Call Manager back'}
+ let g='';const atGym=fp&&floor()===10,gmDue=c.rank==='Manager'&&!!c.done.branch&&!DSGM.passed()&&!DSGM.running()&&free&&!jobEnd;
+ if(gmDue&&atGym&&!open&&!D.gmNo&&!ring)gmCall();
+ if(free&&!jobEnd&&!open){if(gmDue&&D.gmNo&&atGym)g='📞 GM স্যারকে কল করুন';if(!g&&s==='LUNCH_UNLOCKED')g='LUNCH';else if(s==='MANAGER_CALL_INCOMING'&&D.declined)g='📞 Call Manager back'}
  go.style.display=g?'block':'none';go.textContent=g;
  if(s==='MANAGER_CALL_INCOMING'&&!D.declined&&!open&&!ring)incoming();
  if(s==='GOING_TO_CAFETERIA'&&!f.ap.length){run+=dt;if(run>.3)arrive()}
@@ -5100,6 +5114,7 @@ const prev=window.peopleTick;window.peopleTick=(dt,n)=>{prev&&prev(dt,n);if(!win
   const ang=Math.atan2(-(t[0]-f.x),-(t[1]-f.z))-f.yaw,i=((Math.round(ang/(PI/4))%8)+8)%8;
   h='Objective: Go to the Manager’s Office.\n'+(inLift&&floor()!==7?'Press 7 on the lift panel':'↑↖←↙↓↘→↗'[i]+'  '+(floor()===7?'Manager’s Office':'Lift (or stairs) to floor 7')+' · '+Math.round(Math.hypot(t[0]-f.x,t[1]-f.z))+' m')}
  hud.style.display=h&&!open?'block':'none';hud.textContent=h;
+ DSRing('lunch',s==='COLLECTING_LUNCH'?[1.2,CAF*FH+.23,-3.5,1.2]:walking?[-.35,7*FH+.23,3,1.3]:null);
  // tray: serve, then eat, then ring
  const has=D.food.length&&(anim||s==='MANAGER_CALL_INCOMING'||s==='MANAGER_CALL_ANSWERED'||walking||s==='MANAGER_DIALOGUE');
  tray.visible=!!(has&&fp);if(has&&!items.children.length)fill();
@@ -5116,4 +5131,142 @@ const prev=window.peopleTick;window.peopleTick=(dt,n)=>{const F=window.DSX&&DSX.
  if(auto)window.DSNOSIT=true;else if(!inRoom)window.DSNOSIT=false}
  prev&&prev(dt,n)};
 })();</script>
+<script id="GMHARD">(()=>{
+const KEY='ds_gm_v1',LIMIT=12*60000,TRIES=3,MAXV=15,HQ=[20.5,10];
+const O=['গাড়ি চালিয়ে ব্রাঞ্চ A-তে গিয়ে পার্ক করুন','ব্রাঞ্চ সুপারভাইজারের সাথে দেখা করুন','জরুরি রিপোর্ট নিন','গাড়ি চালিয়ে ব্রাঞ্চ B-তে গিয়ে পার্ক করুন','IT ম্যানেজারের সাথে দেখা করুন','প্রয়োজনীয় কাগজপত্র নিন','গাড়ি চালিয়ে হেড অফিসে ফিরুন','GM স্যারকে চূড়ান্ত রিপোর্ট দিন (৭ তলা)'];
+const today=()=>new Date().toDateString();
+let S={day:today(),used:0,best:0,passed:false,run:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const el=(tag,css,p=document.body)=>{const e=document.createElement(tag);e.style.cssText=css;p.appendChild(e);return e};
+const box='position:fixed;box-sizing:border-box;background:#0b1620ee;color:#fff;border:2px solid #d4af37;border-radius:12px;font:700 14px system-ui;padding:9px 12px;';
+const chip=el('button',box+'left:12px;top:calc(42% + 112px);z-index:64'),hud=el('div',box+'left:8px;top:calc(env(safe-area-inset-top,0px) + 72px);z-index:66;max-width:min(300px,calc(100vw - 136px));white-space:pre-line;pointer-events:none;display:none'),act=el('button',box+'left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 270px);z-index:67;display:none'),pop=el('div','position:fixed;inset:0;z-index:9060;background:#0b1620f4;color:#fff;font:16px/1.5 system-ui;overflow:auto;padding:12vh 20px 30px;text-align:center;display:none');
+chip.textContent='GM';chip.hidden=true;chip.id='gmChip';chip.style.display='none';hud.id='gmHud';act.id='gmAct';
+function screen(text,btns){pop.style.display='block';pop.textContent='';el('div','white-space:pre-line;max-width:520px;margin:auto',pop).textContent=text;
+ btns.forEach(([t,f])=>{el('button',box+'position:static;display:block;width:min(420px,100%);margin:12px auto',pop).textContent=t;pop.lastChild.onclick=()=>{pop.style.display='none';f&&f()}});
+ document.exitPointerLock&&document.exitPointerLock()}
+['keydown','keyup'].forEach(n=>addEventListener(n,e=>{if(n==='keydown'&&pop.style.display==='block'&&!['Tab','Enter','Space'].includes(e.code))e.stopImmediatePropagation()},true));
+/* branches */
+const sites={};
+const blocked=(x,z)=>[...DSX.SC,...(window.DSCOL?DSCOL.near(x,z):[])].some(c=>c[4]<2&&c[5]>.3&&c[0]<x+3&&c[2]>x-3&&c[1]<z+2.5&&c[3]>z-2.5);
+function spot(x0){for(const o of[-11,11,-13,13,-15,15])for(let x=x0;x<=x0+25;x+=3)if(!blocked(x,29+o))return[x,29+o];return[x0,18]}
+function site(k){if(sites[k])return sites[k];const T=THREE,at=spot(k==='A'?205:-235),g=new T.Group(),s=at[1]<29?-1:1;g.position.set(at[0],.1,at[1]);(window.DSCITY||floors[0].parent).add(g);
+ const b=(w,h,d,c,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshLambertMaterial({color:c}));m.position.set(x,y,z);g.add(m)};
+ b(5,.1,4,0x8f969c,0,.05,0);b(5,3,.2,k==='A'?0x2c4a6e:0x2e6b4f,0,1.5,s*2);b(5.4,.2,4.4,0x14284a,0,3.1,0);b(2.2,1,.6,0x3b2416,0,.55,0);
+ const c=document.createElement('canvas');c.width=256;c.height=64;const q=c.getContext('2d');q.fillStyle='#d4af37';q.fillRect(0,0,256,64);q.fillStyle='#14213d';q.font='bold 34px system-ui';q.textAlign='center';q.fillText('BRANCH '+k,128,44);
+ const sg=new T.Mesh(new T.PlaneGeometry(4,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),side:T.DoubleSide}));sg.position.set(0,3.8,-s*2);sg.rotation.y=s>0?Math.PI:0;g.add(sg);
+ const p=new T.Group();p.position.set(0,.1,s*.9);p.rotation.y=s>0?Math.PI:0;g.add(p);const npc=DSreal(p,{seed:k==='A'?31:53,shirt:k==='A'?0x7b1f3d:0x1f4f7b,skin:0xb9805c},0);
+ DSX.SC.push([at[0]-1.1,at[1]-.3,at[0]+1.1,at[1]+.3,0,1.2]);return sites[k]={at,npc}}
+/* mission */
+let R=null,shown='',lastV=0,clock=0,saveT=0;
+const DEC=[
+ ['ব্রাঞ্চ সুপারভাইজার: "সকাল ৯টা থেকে সিস্টেম বন্ধ, ক্লায়েন্ট অপেক্ষা করছে। আগে কী করব?"',[['ক্ষতি লিখে রাখুন, ক্লায়েন্টের জন্য স্টাফ দিন, হেড অফিসকে জানান',5],['IT না আসা পর্যন্ত কিছু করবেন না',2],['ক্লায়েন্টকে বলুন কোনো সমস্যা নেই',0]]],
+ ['IT ম্যানেজার: "বন্ধ হওয়ার আগে সার্ভারে ভুল লগইন দেখা গেছে। রিস্টার্ট দিলে দ্রুত হবে।"',[['সার্ভার আলাদা করুন, লগ রাখুন, যাচাই করা ব্যাকআপ দিন',5],['এখনই রিস্টার্ট দিন, পরে দেখবেন',1],['জায়গা খালি করতে লগ মুছুন',0]]],
+ ['GM স্যার: "আপনার পরামর্শ বলুন।"',[['তথ্য, ঝুঁকি, দায়িত্বপ্রাপ্ত ব্যক্তি ও সমাধানের সময়সীমা জানান',5],['সব ঠিক হয়ে গেছে বলে বিষয়টি বন্ধ করুন',0],['IT টিমকে দোষ দিন',0]]]];
+function decide(i,next){const[q,a]=DEC[i];screen(q,a.map(([t,p])=>[t,()=>{R.dec+=p;R.talks++;next()}]).sort(()=>Math.random()-.5))}
+function advance(){R.step++;R.got=0;R.km=0;save();shown='';act.style.display='none'}
+function button(label,fn){if(shown===label)return;shown=label;act.style.display=label?'block':'none';act.textContent=label;act.onclick=()=>{shown='';act.style.display='none';fn()};if(label&&document.exitPointerLock)document.exitPointerLock()}
+function end(){window.DSRing&&DSRing('gm');R=S.run=null;save();hud.style.display='none';button('');window.DSDRV&&DSDRV.setDest(null);DSTraffic.sim&&DSTraffic.sim.setCount(DSQ.cars)}
+const left=()=>TRIES-S.used;
+function fail(why){end();screen(`Mission failed. ${why}\nAttempts left today: ${left()}`,left()>0?[['Retry mission',start],['Close']]:[['Close']])}
+function start(){if(S.day!==today()){S.day=today();S.used=0}if(left()<=0)return screen('No attempts left today. Come back tomorrow.',[['Close']]);
+ S.used++;R=S.run={step:0,time:LIMIT,got:0,km:0,crash:0,fast:0,dec:0,talks:0};save();window.DSJOB&&DSJOB.abort()}
+function finish(){const done=R.step===8&&R.talks===3;if(!done)return fail('Objectives could not be verified.');
+ const time=Math.round(10+15*Math.max(0,R.time/LIMIT)),drive=Math.max(0,Math.round(20-4*R.crash-R.fast/3)),score=time+30+drive+10+R.dec,pass=score>=70&&R.dec>=10;
+ const report=`Time ${time}/25\nObjectives 30/30\nDriving ${drive}/20 (${R.crash} crashes, ${Math.round(R.fast)} s speeding)\nInteractions 10/10\nDecisions ${R.dec}/15\nTotal ${score}/100`;
+ S.best=Math.max(S.best,score);
+ if(!pass){end();return screen(report+'\n\nNot passed. You need 70 in total and 10 for decisions.',left()>0?[['Retry mission',start],['Close']]:[['Close']])}
+ const first=DSCareer.data.title!=='Manager';S.passed=true;end();
+ if(first)DSCareer.sync('Manager',45000,4);
+ screen('🎉 অভিনন্দন! GM স্যারের কাজ শেষ।\n\n'+report+(first?'\n\nপদোন্নতি: Manager। বেতন: ৳45,000।':'\n\nPassed.'),[['Close']])}
+window.DSGM={quit(){fail('আপনি কাজটি বন্ধ করেছেন।');DSHome()},reset(){S={day:today(),used:0,best:0,passed:false,run:null};R=null;save()},running:()=>!!(R||S.run),passed:()=>S.passed,start:()=>start(),open:()=>chip.onclick()};
+chip.onclick=()=>{if(!window.DSREADY||!window.DSCareer)return;if(S.day!==today()){S.day=today();S.used=0}
+ if(!DSCareer.manager())return screen('Finish the Assistant Manager task first.',[['Close']]);
+ if(R)return screen('Emergency corporate crisis is in progress.',[['চালিয়ে যান'],['কাজ বন্ধ করুন',()=>DSGM.quit()]]);
+ screen(`Emergency corporate crisis (hard)\n12 minutes, 8 objectives, manual control only\nAttempts left today: ${left()}\nBest score: ${S.best||'none'}${S.passed?'\nRank: Manager':''}`,[...(left()>0?[['Start mission',start]]:[]),['Close']])};
+function tick(dt){if(!window.DSX||!window.DSREADY||!window.DSCareer)return;
+ if(!R){if(!S.run)return;if(!DSCareer.manager()){S.run=null;return}R=S.run}
+ const F=DSX.F,v=window.DSDrive,n=R.step;F.ap=[];hud.style.display='block';
+ if(window.DSJOB&&!['off','won','lost'].includes(DSJOB.state))DSJOB.abort();
+ R.time-=dt*1000;if(R.time<=0)return fail('Time expired.');
+ if((saveT+=dt)>3){saveT=0;save()}
+ if(window.DSTraffic&&DSTraffic.sim&&(clock+=dt)>2){clock=0;DSTraffic.sim.setCount(Math.round(DSQ.cars*1.25))}
+ const sp=v?Math.abs(v.v||0):0;if(v){R.km+=sp*dt;if(sp>MAXV)R.fast+=dt;if(lastV>6&&sp<lastV*.4)R.crash++}lastV=sp;
+ const k=n<3?'A':n<6?'B':null,s=k&&site(k),tg=s?s.at:HQ,p=v?v.g.position:F,d=Math.hypot(p.x-tg[0],p.z-tg[1]),foot=!v&&F.m==='fp';
+ if(s&&!v)s.npc.update(dt,{dt,pose:'relaxed',expr:'neutral',speed:0,moved:0,turn:0,look:{yaw:0,pitch:0},talk:pop.style.display==='block',anger:0});
+ if(window.DSDRV)DSDRV.setDest(v&&d>16?tg:null);
+ const near=foot&&d<4&&F.y<1.5,free=pop.style.display==='none';
+ if(n===0||n===3||n===6){button('');if(v&&Math.hypot(p.x-tg[0],p.z-(k?29:HQ[1]))<9&&R.km>60)advance()}
+ else if(n===1||n===4)button(free&&near?(n===1?'সুপারভাইজারের সাথে কথা বলুন':'IT ম্যানেজারের সাথে কথা বলুন'):'',()=>decide(n===1?0:1,advance));
+ else if(n===2)button(free&&near?'জরুরি রিপোর্ট নিন':'',advance);
+ else if(n===5)button(free&&near?(R.got?'ব্যাকআপ রেকর্ড নিন':'সার্ভার লগ নিন'):'',()=>{R.got?advance():(R.got=1,save())});
+ else if(n===7)button(free&&foot&&Math.abs(F.y-7*FH-.2)<.8&&Math.hypot(F.x-2.6,F.z+3)<2.5?'GM স্যারকে রিপোর্ট দিন':'',()=>decide(2,()=>{R.step=8;finish()}));
+ if(!R||R.step>7)return;
+ {const m=R.step,dr=m===0||m===3||m===6;DSRing('gm',m===7?[2.6,7*FH+.23,-3,2]:dr?[tg[0],.25,k?29:HQ[1],9]:[tg[0],.25,tg[1],4])}
+ const sec=Math.ceil(R.time/1000),a=Math.atan2(-(tg[0]-F.x),-(tg[1]-F.z))-F.yaw,arrow=v?'':' '+['↑','↖','←','↙','↓','↘','→','↗'][((Math.round(a/(Math.PI/4))%8)+8)%8];
+ hud.textContent=`⏱ ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}  ধাপ ${R.step+1}/8\n${O[R.step]}\nদূরত্ব: ${Math.round(d)} মিটার${arrow}\nধাক্কা: ${R.crash}`}
+const prev=window.peopleTick;window.peopleTick=(dt,t)=>{prev&&prev(dt,t);tick(Math.min(dt||0,.1))};
+})();
+</script>
+<script id="RESPONSIVE">(()=>{
+const D=document,B=D.body,$=i=>D.getElementById(i);
+const css=D.createElement('style');css.textContent=`
+body{--b:68px;--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+body[data-l^=tablet]{--b:82px}
+canvas{touch-action:none}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active{filter:brightness(1.5)}
+#spd,#navui button,#jobHud,#gmHud,.rz-toast{border-radius:12px!important;box-shadow:0 2px 8px #0006}
+.rz-pad,.rz-start{width:var(--b)!important;height:var(--b)!important;touch-action:none;-webkit-touch-callout:none}
+.rz-pad{top:auto!important}
+.rz-w{left:calc(12px + var(--sl))!important;right:auto!important;bottom:calc(var(--b) + 24px + var(--sb))!important}
+.rz-s{left:calc(12px + var(--sl))!important;right:auto!important;bottom:calc(12px + var(--sb))!important}
+.rz-a{right:calc(var(--b) + 24px + var(--sr))!important;left:auto!important;bottom:calc(12px + var(--sb))!important}
+.rz-d{right:calc(12px + var(--sr))!important;left:auto!important;bottom:calc(12px + var(--sb))!important}
+.rz-start{bottom:calc(var(--b)*2 + 36px + var(--sb))!important}
+body.driving #dg{bottom:calc(var(--b)*3 + 48px + var(--sb))!important;max-width:calc(100vw - 16px)}
+#jobAct,#gmAct{bottom:calc(var(--b)*3 + 108px + var(--sb))!important;max-width:calc(100vw - 24px)}
+body[data-l$=land] .rz-a{left:calc(12px + var(--sl))!important;right:auto!important}
+body[data-l$=land] .rz-d{left:calc(var(--b) + 24px + var(--sl))!important;right:auto!important}
+body[data-l$=land] .rz-w{right:calc(12px + var(--sr))!important;left:auto!important}
+body[data-l$=land] .rz-s{right:calc(var(--b) + 24px + var(--sr))!important;left:auto!important}
+body[data-l$=land] .rz-start,body[data-l$=land].driving #dg{bottom:calc(12px + var(--sb))!important}
+body[data-l$=land] .rz-start{bottom:calc(64px + var(--sb))!important}
+body[data-l$=land].driving #dg{max-width:calc(100vw - var(--b)*4 - 72px)}
+body[data-l$=land] #jobAct,body[data-l$=land] #gmAct{bottom:calc(150px + var(--sb))!important}
+body[data-l=desk] .rz-pad{display:none!important}
+body[data-l=desk] .rz-start,body[data-l=desk].driving #dg{bottom:24px!important}
+body[data-l=desk] .rz-start{bottom:84px!important}
+body.driving #msTask,body.driving #jobChip,body.driving #gmChip{display:none!important}
+#msTask{top:34%!important}#jobChip{top:calc(34% + 54px)!important}#gmChip{top:calc(34% + 108px)!important}
+#jobHud,#gmHud{pointer-events:auto!important;cursor:pointer;font-size:13px!important;overflow:hidden}
+.rz-min{max-height:40px!important}
+body[data-l$=land] #jobHud,body[data-l$=land] #gmHud{max-width:240px!important}
+.rz-toast{max-width:min(420px,calc(100vw - 16px))!important;width:max-content;text-align:center;overflow-wrap:anywhere}
+#rzKeys,#rzFs,#rzRot{position:fixed;z-index:65;background:#0b1620cc;color:#fff;border:1px solid #12c4ff88;border-radius:10px;font:600 12px system-ui;padding:8px 10px}
+#rzKeys{left:8px;bottom:8px;pointer-events:none;display:none}body[data-l=desk].driving #rzKeys{display:block}
+#rzFs{right:calc(8px + var(--sr));min-width:40px;min-height:40px;font-size:18px}
+#rzRot{left:50%;transform:translateX(-50%);display:none;white-space:nowrap}`;
+D.head.appendChild(css);
+const mk=(t,id,text,fn)=>{const e=D.createElement(t);e.id=id;e.textContent=text;e.onclick=fn;B.appendChild(e);return e};
+mk('div','rzKeys','W/↑ accelerate  S/↓ reverse  A/← D/→ steer  X exit  Enter start  M map');
+if(D.documentElement.requestFullscreen)mk('button','rzFs','⛶',()=>{const p=D.fullscreenElement?D.exitFullscreen():D.documentElement.requestFullscreen();p&&p.catch(()=>{})});
+let dismissed=false;const rot=mk('button','rzRot','Rotate for a wider road view  ✕',()=>{dismissed=true;rot.style.display='none'});
+function tag(){const k={'▲':'w','▼':'s','◀':'a','▶':'d'};[...B.children].forEach(e=>{if(e.tagName!=='BUTTON'||e.id)return;const t=e.textContent.trim();if(k[t])e.classList.add('rz-pad','rz-'+k[t]);if(t==='START')e.classList.add('rz-start')});
+ [...B.children].forEach(e=>{if(e.style.top==='110px'||e.style.top==='150px'||e.id==='lw')e.classList.add('rz-toast')})}
+const shown=e=>e&&e.getClientRects().length>0;
+const put=(e,y)=>{const v=Math.round(y)+'px';if(e&&e.style.top!==v)e.style.setProperty('top',v,'important')};
+function layout(){const w=innerWidth,h=innerHeight,touch=matchMedia('(pointer:coarse)').matches,land=w>h;
+ const l=!touch&&w>=900?'desk':(Math.min(w,h)>=600?'tablet':'phone')+(land?'-land':'-port');if(B.dataset.l!==l)B.dataset.l=l;
+ rot.style.display=!dismissed&&l==='phone-port'&&B.classList.contains('driving')?'block':'none';
+ const bottom=(a,d)=>a.reduce((m,e)=>shown(e)?Math.max(m,e.getBoundingClientRect().bottom+8):m,d);
+ let y=bottom([$('spd'),land?null:$('navui')],8);
+ [$('jobHud'),$('gmHud')].forEach(e=>{if(shown(e)){put(e,y);y=bottom([e],y)}});
+ $('rzFs')&&put($('rzFs'),bottom([$('navui')],8));let n=land?8:y;[$('indbar'),...D.querySelectorAll('.rz-toast'),rot].forEach(e=>{if(shown(e)){put(e,n);n=bottom([e],n)}})}
+D.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('#jobHud,#gmHud');if(p)p.classList.toggle('rz-min')});
+D.addEventListener('contextmenu',e=>{if(e.target.closest('button,canvas'))e.preventDefault()});
+addEventListener('keydown',e=>{const m=$('navui');if(e.code==='KeyM'&&!e.repeat&&m&&!/INPUT|SELECT/.test(e.target.tagName))m.style.visibility=m.style.visibility?'':'hidden'});
+let t;const again=()=>{clearTimeout(t);t=setTimeout(()=>{dispatchEvent(new Event('resize'));layout()},150)};
+addEventListener('orientationchange',again);D.addEventListener('fullscreenchange',again);window.visualViewport&&visualViewport.addEventListener('resize',again);
+addEventListener('resize',layout);setInterval(()=>{if(!D.hidden){tag();layout()}},300);tag();layout();
+})();
+</script>
 </body></html>
